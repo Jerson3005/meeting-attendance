@@ -13,7 +13,6 @@
       --border: #e2e8f0;
       --text: #0f172a;
       --muted: #64748b;
-      --bg: #f1f5f9;
     }
 
     * { box-sizing: border-box; }
@@ -70,24 +69,6 @@
       line-height: 1.4;
     }
 
-    .progress-bar {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .progress-step {
-      flex: 1;
-      height: 6px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      transition: background 0.3s ease;
-    }
-
-    .progress-step.done {
-      background: var(--success);
-    }
-
     .field {
       margin-bottom: 1rem;
     }
@@ -114,22 +95,12 @@
       border-color: var(--primary);
     }
 
-    input:disabled {
-      background: #f8fafc;
-      color: var(--muted);
-    }
-
     .code-box {
       border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 0.9rem 1rem;
       margin-bottom: 0.85rem;
-      transition: all 0.2s ease;
-    }
-
-    .code-box.locked {
       background: #f8fafc;
-      opacity: 0.65;
     }
 
     .code-box.completed {
@@ -137,62 +108,11 @@
       background: var(--success-bg);
     }
 
-    .code-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.5rem;
-    }
-
-    .code-title {
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .badge {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      background: #e2e8f0;
-      color: #475569;
-    }
-
-    .code-box.completed .badge {
-      background: #dcfce7;
-      color: var(--success);
-    }
-
-    .code-row {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .code-row input {
+    .code-box input {
       text-transform: uppercase;
       letter-spacing: 0.08em;
       font-weight: 600;
-    }
-
-    .btn-step {
-      padding: 0 1rem;
-      border: none;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-step:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    .btn-step:disabled {
-      background: #cbd5e1;
-      cursor: not-allowed;
+      background: #ffffff;
     }
 
     .btn-submit {
@@ -214,19 +134,6 @@
       cursor: not-allowed;
     }
 
-    .reset-link {
-      display: block;
-      text-align: center;
-      margin-top: 0.85rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-decoration: underline;
-      cursor: pointer;
-      background: none;
-      border: none;
-      width: 100%;
-    }
-
     #msg {
       margin-top: 1rem;
       text-align: center;
@@ -237,7 +144,6 @@
 </head>
 <body>
   <div class="card">
-    <!-- Dos imágenes en la parte superior -->
     <div class="logos">
       <img src="logos/logo_1.png" alt="Logo Institución 1" />
       <img src="logos/logo_2.png" alt="Logo Institución 2" />
@@ -245,14 +151,8 @@
 
     <h1>Control de Asistencia</h1>
     <p class="subtitle">
-      Registra cada código uno por uno a medida que se muestren durante la reunión. Tu progreso se guarda automáticamente.
+      Ingresa tus datos y el código de la reunión para registrar tu asistencia.
     </p>
-
-    <div class="progress-bar">
-      <div class="progress-step" id="prog1"></div>
-      <div class="progress-step" id="prog2"></div>
-      <div class="progress-step" id="prog3"></div>
-    </div>
 
     <form id="attendanceForm">
       <div class="field">
@@ -265,48 +165,13 @@
         <input id="email" type="email" placeholder="nombre@ejemplo.com" required />
       </div>
 
-      <!-- Código 1 -->
-      <div class="code-box" id="box1">
-        <div class="code-header">
-          <span class="code-title">Código 1 (Inicio)</span>
-          <span class="badge" id="badge1">Pendiente</span>
-        </div>
-        <div class="code-row">
-          <input id="code1" type="text" placeholder="Ingresa el código 1" maxlength="12" />
-          <button type="button" class="btn-step" id="save1" onclick="saveCode(1)">Guardar</button>
-        </div>
+      <div class="code-box" id="codeBox">
+        <label for="code">Código de asistencia</label>
+        <input id="code" type="text" placeholder="Ingresa el código" maxlength="12" required />
       </div>
 
-      <!-- Código 2 -->
-      <div class="code-box locked" id="box2">
-        <div class="code-header">
-          <span class="code-title">Código 2 (Intermedio)</span>
-          <span class="badge" id="badge2">Bloqueado</span>
-        </div>
-        <div class="code-row">
-          <input id="code2" type="text" placeholder="Ingresa el código 2" maxlength="12" disabled />
-          <button type="button" class="btn-step" id="save2" onclick="saveCode(2)" disabled>Guardar</button>
-        </div>
-      </div>
-
-      <!-- Código 3 -->
-      <div class="code-box locked" id="box3">
-        <div class="code-header">
-          <span class="code-title">Código 3 (Cierre)</span>
-          <span class="badge" id="badge3">Bloqueado</span>
-        </div>
-        <div class="code-row">
-          <input id="code3" type="text" placeholder="Ingresa el código 3" maxlength="12" disabled />
-          <button type="button" class="btn-step" id="save3" onclick="saveCode(3)" disabled>Guardar</button>
-        </div>
-      </div>
-
-      <button type="submit" class="btn-submit" id="submitBtn" disabled>
+      <button type="submit" class="btn-submit" id="submitBtn">
         Confirmar y Enviar Asistencia
-      </button>
-
-      <button type="button" class="reset-link" onclick="resetProgress()">
-        Reiniciar códigos guardados
       </button>
 
       <div id="msg"></div>
@@ -320,99 +185,57 @@
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       name: "",
       email: "",
-      codes: ["", "", ""]
+      code: ""
     };
 
     const nameInput = document.getElementById("name");
     const emailInput = document.getElementById("email");
+    const codeInput = document.getElementById("code");
+    const codeBox = document.getElementById("codeBox");
     const submitBtn = document.getElementById("submitBtn");
     const msg = document.getElementById("msg");
 
-    nameInput.value = state.name;
-    emailInput.value = state.email;
+    nameInput.value = state.name || "";
+    emailInput.value = state.email || "";
+    codeInput.value = state.code || "";
 
-    nameInput.addEventListener("input", () => {
-      state.name = nameInput.value;
-      persist();
-    });
-
-    emailInput.addEventListener("input", () => {
-      state.email = emailInput.value;
-      persist();
-    });
+    function updateBoxStyle() {
+      if (codeInput.value.trim() !== "") {
+        codeBox.classList.add("completed");
+      } else {
+        codeBox.classList.remove("completed");
+      }
+    }
 
     function persist() {
+      state = {
+        name: nameInput.value,
+        email: emailInput.value,
+        code: codeInput.value
+      };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateBoxStyle();
     }
 
-    function render() {
-      for (let i = 1; i <= 3; i++) {
-        const box = document.getElementById("box" + i);
-        const input = document.getElementById("code" + i);
-        const btn = document.getElementById("save" + i);
-        const badge = document.getElementById("badge" + i);
-        const prog = document.getElementById("prog" + i);
-
-        const savedVal = state.codes[i - 1];
-        const prevCompleted = i === 1 || state.codes[i - 2] !== "";
-
-        if (savedVal) {
-          box.classList.remove("locked");
-          box.classList.add("completed");
-          input.value = savedVal;
-          input.disabled = true;
-          btn.disabled = true;
-          btn.textContent = "Listo";
-          badge.textContent = "Registrado";
-          prog.classList.add("done");
-        } else if (prevCompleted) {
-          box.classList.remove("locked", "completed");
-          input.disabled = false;
-          btn.disabled = false;
-          btn.textContent = "Guardar";
-          badge.textContent = "Activo";
-          prog.classList.remove("done");
-        } else {
-          box.classList.add("locked");
-          box.classList.remove("completed");
-          input.value = "";
-          input.disabled = true;
-          btn.disabled = true;
-          btn.textContent = "Guardar";
-          badge.textContent = "Bloqueado";
-          prog.classList.remove("done");
-        }
-      }
-
-      const allReady = state.codes.every(c => c.trim() !== "");
-      submitBtn.disabled = !allReady;
-    }
-
-    function saveCode(step) {
-      const input = document.getElementById("code" + step);
-      const val = input.value.trim().toUpperCase();
-      if (!val) {
-        input.focus();
-        return;
-      }
-      state.codes[step - 1] = val;
+    nameInput.addEventListener("input", persist);
+    emailInput.addEventListener("input", persist);
+    codeInput.addEventListener("input", () => {
+      codeInput.value = codeInput.value.toUpperCase();
       persist();
-      render();
-    }
+    });
 
-    function resetProgress() {
-      if (!confirm("¿Seguro que deseas borrar los códigos ingresados y empezar de nuevo?")) return;
-      state.codes = ["", "", ""];
-      persist();
-      msg.textContent = "";
-      render();
-    }
+    updateBoxStyle();
 
     document.getElementById("attendanceForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!nameInput.value.trim() || !emailInput.value.trim()) {
+
+      const cleanName = nameInput.value.trim();
+      const cleanEmail = emailInput.value.trim();
+      const cleanCode = codeInput.value.trim().toUpperCase();
+
+      if (!cleanName || !cleanEmail || !cleanCode) {
         msg.style.color = "#dc2626";
-        msg.textContent = "Por favor completa tu nombre y correo electrónico.";
+        msg.textContent = "Por favor completa tu nombre, correo y código.";
         return;
       }
 
@@ -421,11 +244,11 @@
       msg.textContent = "Enviando registro...";
 
       const payload = {
-        name: nameInput.value.trim(),
-        email: emailInput.value.trim(),
-        code1: state.codes[0],
-        code2: state.codes[1],
-        code3: state.codes[2]
+        name: cleanName,
+        email: cleanEmail,
+        code1: cleanCode,
+        code2: cleanCode,
+        code3: cleanCode
       };
 
       try {
@@ -445,8 +268,6 @@
         submitBtn.disabled = false;
       }
     });
-
-    render();
   </script>
 </body>
 </html>
